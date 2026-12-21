@@ -34,9 +34,11 @@ namespace CalendrierAvent.Data.Data
         /// </summary>
         /// <param name="nouvelleCase">La case à ajouter</param>
         /// <returns>Vrai si la case a été ajoutée, faux si son jour a déjà une case</returns>
-        public bool AjouterCase(Case nouvelleCase)
+        public void AjouterCase(Case nouvelleCase)
         {
-            throw new NotImplementedException();
+            // Ajout de la case dans la base de données et sauvegarde.
+            _context.Cases.Add(nouvelleCase);
+            _context.SaveChanges();
         }
 
         /// <summary>

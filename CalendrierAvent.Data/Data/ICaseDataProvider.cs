@@ -12,7 +12,7 @@ namespace CalendrierAvent.Data.Data
         /// <summary>
         /// Ajoute une case dans la base de données, seulement si aucune case n'existe déjà pour son jour
         /// </summary>
-        bool AjouterCase(Case nouvelleCase);
+        void AjouterCase(Case nouvelleCase);
 
         /// <summary>
         /// Enregistre l'ouverture d'une case par un participant, s'il ne l'a pas déjà ouverte
