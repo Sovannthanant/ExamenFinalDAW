@@ -54,6 +54,19 @@ namespace CalendrierAvent.Data
             {
                 return;
             }
+            
+            // Q1. Ajout des données inititales pour les participants.
+            List<Participant> participants = new List<Participant>
+            {
+                // J'ai attribué "EquipeId = 1" pour l'équipe "Technique de l'informatique".
+                new Participant { Prenom = "Sovannthanant", Nom = "Vann", EquipeId = 1},
+                new Participant { Prenom = "Samuel", Nom = "Lacombe", EquipeId = 1},
+                new Participant { Prenom = "William", Nom = "JeSaisPas", EquipeId = null},
+                new Participant { Prenom = "JeVais", Nom = "ReussirExam", EquipeId = null},
+            };
+
+            _context.Participants.AddRange(participants);
+            _context.SaveChanges();
         }
 
         /// <summary>

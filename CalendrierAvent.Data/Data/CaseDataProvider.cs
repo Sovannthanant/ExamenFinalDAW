@@ -1,4 +1,5 @@
 ﻿using CalendrierAvent.Data.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace CalendrierAvent.Data.Data
 {
@@ -21,7 +22,10 @@ namespace CalendrierAvent.Data.Data
         /// <returns>La liste des cases</returns>
         public List<Case> GetCases()
         {
-            return new List<Case>();
+            // Q2. Retourne directement depuis la base de données.
+            return _context.Cases
+                .OrderBy(c => c.Jour)
+                .ToList();
         }
 
         /// <summary>

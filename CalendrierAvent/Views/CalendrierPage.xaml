@@ -169,6 +169,7 @@
                                         Foreground="#0F6B3A"
                                         Text="{x:Bind PointsTexte}"
                                         Visibility="{x:Bind EstOuverte, Mode=OneWay}" />
+                                    <!--  Q2. La case reste toujours verouiller parce que c'est un text fix.  -->
                                     <TextBlock
                                         FontSize="14"
                                         Foreground="#5C5C5C"
