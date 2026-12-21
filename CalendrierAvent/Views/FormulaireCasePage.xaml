@@ -55,14 +55,17 @@
                     BorderBrush="#0F6B3A"
                     BorderThickness="1"
                     CornerRadius="8">
-                    <!--  12 entre les champs  -->
+                    <!--
+                        12 entre les champs
+                        NOTE: J'ai ajouté les ItemView et les "Mode=TwoWat" et "UpdateSourceTrigger=PropertyChanged" aux textes.
+                    -->
                     <StackPanel Spacing="12">
 
                         <StackPanel>
                             <NumberBox
                                 Header="Jour (1 à 24)"
                                 SpinButtonPlacementMode="Inline"
-                                Value="{x:Bind ViewModel.NouvelleCase.Jour}" />
+                                Value="{x:Bind ViewModel.NouvelleCase.Jour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <ItemsView
                                 AutomationProperties.Name="Erreur de date"
                                 Foreground="{StaticResource SystemErrorTextColor}"
@@ -74,7 +77,7 @@
                                 Header="Titre"
                                 MaxLength="50"
                                 PlaceholderText="Ex. : Biscuits au gingembre"
-                                Text="{x:Bind ViewModel.NouvelleCase.Titre}" />
+                                Text="{x:Bind ViewModel.NouvelleCase.Titre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <ItemsView
                                 AutomationProperties.Name="Erreur de date"
                                 Foreground="{StaticResource SystemErrorTextColor}"

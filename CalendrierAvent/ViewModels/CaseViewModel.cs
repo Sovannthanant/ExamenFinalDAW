@@ -33,7 +33,7 @@ namespace CalendrierAvent.ViewModels
             get => _case.Jour;
             set
             {
-                if (_case.Jour != value)
+                if (_case.Jour != value && Validate(value))
                 {
                     _case.Jour = value;
                     RaisePropertyChanged();
@@ -47,7 +47,7 @@ namespace CalendrierAvent.ViewModels
             get => _case.Titre;
             set
             {
-                if (_case.Titre != value)
+                if (_case.Titre != value && Validate(value))
                 {
                     _case.Titre = value;
                     RaisePropertyChanged();

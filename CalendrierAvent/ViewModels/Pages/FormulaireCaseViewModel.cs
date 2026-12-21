@@ -31,36 +31,25 @@ namespace CalendrierAvent.ViewModels.Pages
                 {
                     _nouvelleCase = value;
                     RaisePropertyChanged();
-                    RaisePropertyChanged(nameof(Case));
+                    RaisePropertyChanged(nameof(TitreCase));
                 }
             }
         }
 
-
-        /*
-         public CaseViewModel JourCase
+        public string TitreCase
         {
-            get { return _nouvelleCase; }
-            set { 
-                if (_nouvelleCase != value)
+            get
+            { 
+                if (NouvelleCase.Titre == null)
                 {
-                    _nouvelleCase = value;
-                    RaisePropertyChanged();
+                    return "Ajouter une titre.";
+                }
+                else
+                {
+                    return "";
                 }
             }
         }
-        public CaseViewModel TitreCase
-        {
-            get { return _nouvelleCase; }
-            set
-            {
-                if (_nouvelleCase != value)
-                {
-                    _nouvelleCase = value;
-                    RaisePropertyChanged();
-                }
-            }
-        }*/
 
         /// <summary>
         /// Crée le ViewModel du formulaire avec une nouvelle case vide
@@ -79,7 +68,12 @@ namespace CalendrierAvent.ViewModels.Pages
         /// <returns>Vrai si la case a été ajoutée, faux si elle n'est pas valide ou si l'ajout est refusé</returns>
         public bool Enregistrer()
         {
-            return false;
+            if (!NouvelleCase.EstValide)
+            {
+                return false;
+            }
+            
+            return true;
         }
     }
 }
