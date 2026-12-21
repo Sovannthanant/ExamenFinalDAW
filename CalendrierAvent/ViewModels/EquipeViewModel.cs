@@ -1,4 +1,5 @@
-﻿using CalendrierAvent.Data.Models;
+﻿using CalendrierAvent.Data;
+using CalendrierAvent.Data.Models;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,6 +8,9 @@ namespace CalendrierAvent.ViewModels
     public class EquipeViewModel : BaseViewModel
     {
         private readonly Equipe _equipe;
+        // J'importe direcement la base de données.
+        private readonly CalendrierAventDbContext _context;
+
 
         /// <summary>
         /// Crée le ViewModel d'une équipe et de ses membres, triés par prénom
@@ -29,7 +33,8 @@ namespace CalendrierAvent.ViewModels
 
         public List<ParticipantViewModel> Membres { get; }
 
-        public string NombreParticipantsTexte => $"{Membres.Count} participant(s)";
+        // Ça doit être la raison pourquoi les équipes on toujouts 0 participant et - points.
+        public string NombreParticipantsTexte => $"{Membres.Count()} participant(s)";
 
         private int _totalPoints;
 

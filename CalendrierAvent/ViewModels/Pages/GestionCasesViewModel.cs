@@ -15,16 +15,26 @@ namespace CalendrierAvent.ViewModels.Pages
     public class GestionCasesViewModel: BaseViewModel
     {
         private readonly ICaseDataProvider _caseDataProvider;
-        public ObservableCollection<CaseViewModel> Cases { get; } = new ObservableCollection<CaseViewModel>();
+        public ObservableCollection<CaseViewModel> Cases { get; }
         
         public GestionCasesViewModel(ICaseDataProvider caseDataProvider)
         {
             _caseDataProvider = caseDataProvider;
+
+            Cases = new ObservableCollection<CaseViewModel>();
         }
 
         public void ChargerCases()
         {
-            ChargerCases();
+            // Charge les cases dans la gestion des cases.
+            Cases.Clear();
+            List<Case> CasesData = _caseDataProvider.GetCases();
+
+            foreach (Case caseParcouru in CasesData)
+            {
+                CaseViewModel caseCreer = new CaseViewModel(caseParcouru);
+                Cases.Add(caseCreer);
+            }
         }
     }
 }
