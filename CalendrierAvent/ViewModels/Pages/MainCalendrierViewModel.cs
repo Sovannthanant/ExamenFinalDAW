@@ -102,9 +102,11 @@ namespace CalendrierAvent.ViewModels.Pages
         /// </summary>
         public void ChargerCases()
         {
+            // Vide les données et les recharge.
             Cases.Clear();
             DateTime date = GetDateChoisie();
 
+            // Prend les cases de la base de données.
             List<Case> cases = _caseDataProvider.GetCases();
             foreach (Case uneCase in cases)
             {
@@ -119,6 +121,7 @@ namespace CalendrierAvent.ViewModels.Pages
                 return;
             }
 
+            // Q2. Je pense que le problème est ici.
             List<int> idsCasesOuvertes = _caseDataProvider.GetIdsCasesOuvertes(ParticipantSelectionne.Id);
             foreach (CaseCalendrierViewModel caseOuverte in Cases)
             {

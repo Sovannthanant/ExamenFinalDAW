@@ -173,7 +173,7 @@
                                     <TextBlock
                                         FontSize="14"
                                         Foreground="#5C5C5C"
-                                        Text="Verrouillée"
+                                        Text="Verouiller"
                                         Visibility="{x:Bind EstVerrouillee, Mode=OneWay}" />
                                 </StackPanel>
                             </Border>
