@@ -35,6 +35,7 @@ namespace CalendrierAvent.Data.Data
         /// <returns>Vrai si l'équipe a été supprimée, faux si elle n'existe pas</returns>
         public bool SupprimerEquipe(int equipeId)
         {
+            // J'ai pas eu le temps noooon.
             throw new NotImplementedException();
         }
     }

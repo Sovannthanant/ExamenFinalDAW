@@ -161,6 +161,7 @@ namespace CalendrierAvent.ViewModels.Pages
         public void AssignerParticipant()
         {
             // J'ajoute le membre sélectionnee est ajouté à l'équipe.
+            // Fonction incomplète.
             EquipeSelectionnee.Membres.Add(MembreSelectionne);
         }
 

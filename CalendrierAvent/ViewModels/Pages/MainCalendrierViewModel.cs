@@ -122,6 +122,7 @@ namespace CalendrierAvent.ViewModels.Pages
             }
 
             // Q2. Je pense que le problème est ici.
+            // J'arrive pas à dépanner cette erreur.
             List<int> idsCasesOuvertes = _caseDataProvider.GetIdsCasesOuvertes(ParticipantSelectionne.Id);
             foreach (CaseCalendrierViewModel caseOuverte in Cases)
             {
