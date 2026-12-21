@@ -1,9 +1,12 @@
 ﻿using CalendrierAvent.Data.Models;
 using CalendrierAvent.Data.Models.EnumPersonnalises;
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace CalendrierAvent.ViewModels
 {
-    public class CaseViewModel : BaseViewModel
+    public class CaseViewModel : ValidableViewModel
     {
         private readonly Case _case;
 
@@ -14,10 +17,17 @@ namespace CalendrierAvent.ViewModels
         public CaseViewModel(Case uneCase)
         {
             _case = uneCase;
+            _errors.Add(nameof(Jour), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+
+            Validate(Jour, nameof(Jour));
+            Validate(Titre, nameof(Titre));
         }
 
         public int Id => _case.Id;
 
+        [Required(ErrorMessage = "Le jour est requis")]
+        [Range(minimum: 1, maximum: 24, ErrorMessage = "La date doit être entre 1 et 24.")]
         public int Jour
         {
             get => _case.Jour;
@@ -31,6 +41,7 @@ namespace CalendrierAvent.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "Le Titre est requis")]
         public string Titre
         {
             get => _case.Titre;

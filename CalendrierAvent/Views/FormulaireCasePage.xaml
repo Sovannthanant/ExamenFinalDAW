@@ -63,6 +63,10 @@
                                 Header="Jour (1 à 24)"
                                 SpinButtonPlacementMode="Inline"
                                 Value="{x:Bind ViewModel.NouvelleCase.Jour}" />
+                            <ItemsView
+                                AutomationProperties.Name="Erreur de date"
+                                Foreground="{StaticResource SystemErrorTextColor}"
+                                ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Jour'), Mode=OneWay}" />
                         </StackPanel>
 
                         <StackPanel>
@@ -71,6 +75,10 @@
                                 MaxLength="50"
                                 PlaceholderText="Ex. : Biscuits au gingembre"
                                 Text="{x:Bind ViewModel.NouvelleCase.Titre}" />
+                            <ItemsView
+                                AutomationProperties.Name="Erreur de date"
+                                Foreground="{StaticResource SystemErrorTextColor}"
+                                ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Titre'), Mode=OneWay}" />
                         </StackPanel>
 
                         <TextBox

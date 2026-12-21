@@ -27,6 +27,10 @@ namespace CalendrierAvent.Views
         {
             InitializeComponent();
         }
+
+        /// <summary>
+        /// Cette fonctionne transporte l'utilisateur au formulaire.
+        /// </summary>
         private void btnAjouterUneCase_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(FormulaireCasePage));

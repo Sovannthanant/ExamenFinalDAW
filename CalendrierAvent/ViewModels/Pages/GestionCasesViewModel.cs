@@ -22,6 +22,9 @@ namespace CalendrierAvent.ViewModels.Pages
             _caseDataProvider = caseDataProvider;
         }
 
-        
+        public void ChargerCases()
+        {
+            ChargerCases();
+        }
     }
 }

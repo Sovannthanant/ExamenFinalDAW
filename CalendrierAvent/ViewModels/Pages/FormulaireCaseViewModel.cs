@@ -20,7 +20,47 @@ namespace CalendrierAvent.ViewModels.Pages
         /// <summary>
         /// La case du formulaire d'ajout
         /// </summary>
-        public CaseViewModel NouvelleCase { get; }
+        // Ajout de la validation.
+        public CaseViewModel _nouvelleCase;
+        public CaseViewModel NouvelleCase
+        {
+            get { return _nouvelleCase; }
+            set
+            {
+                if (_nouvelleCase != value)
+                {
+                    _nouvelleCase = value;
+                    RaisePropertyChanged();
+                    RaisePropertyChanged(nameof(Case));
+                }
+            }
+        }
+
+
+        /*
+         public CaseViewModel JourCase
+        {
+            get { return _nouvelleCase; }
+            set { 
+                if (_nouvelleCase != value)
+                {
+                    _nouvelleCase = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+        public CaseViewModel TitreCase
+        {
+            get { return _nouvelleCase; }
+            set
+            {
+                if (_nouvelleCase != value)
+                {
+                    _nouvelleCase = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }*/
 
         /// <summary>
         /// Crée le ViewModel du formulaire avec une nouvelle case vide
@@ -29,7 +69,7 @@ namespace CalendrierAvent.ViewModels.Pages
         public FormulaireCaseViewModel(ICaseDataProvider caseDataProvider)
         {
             _caseDataProvider = caseDataProvider;
-            NouvelleCase = new CaseViewModel(new Case());
+            _nouvelleCase = new CaseViewModel(new Case());
         }
 
         /// <summary>
