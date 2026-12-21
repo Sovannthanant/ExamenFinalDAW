@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "CalendrierAvent (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "CalendrierAvent (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
