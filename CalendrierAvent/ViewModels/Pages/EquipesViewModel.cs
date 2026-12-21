@@ -19,7 +19,6 @@ namespace CalendrierAvent.ViewModels.Pages
         public ObservableCollection<ParticipantViewModel> ParticipantsSansEquipe { get; } = new ObservableCollection<ParticipantViewModel>();
 
         private EquipeViewModel? _equipeSelectionnee;
-
         /// <summary>
         /// L'équipe sélectionnée dans la liste des équipes : ses membres sont rechargés à chaque changement
         /// </summary>
@@ -38,7 +37,6 @@ namespace CalendrierAvent.ViewModels.Pages
         }
 
         private ParticipantViewModel? _membreSelectionne;
-
         /// <summary>
         /// Le membre sélectionné dans la liste des membres de l'équipe
         /// </summary>
@@ -141,6 +139,10 @@ namespace CalendrierAvent.ViewModels.Pages
         /// </summary>
         private void ChargerMembres()
         {
+            // Fonction qui devrait faire apparaitre les mombres j'arriva pas à voir ou est le problème.
+            // EquipeSelectionnee   Fontionne
+            // MembreSelectionne    Fonctionne
+            // Le débogeur montre que ça passe par dessus le la boucle.
             MembresEquipe.Clear();
             MembreSelectionne = null;
 
