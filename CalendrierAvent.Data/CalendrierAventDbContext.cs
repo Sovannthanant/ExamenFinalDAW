@@ -79,6 +79,24 @@ namespace CalendrierAvent.Data
                 .OnDelete(DeleteBehavior.SetNull);
 
             // TODO: Question 7 : relation N:M Participant – Case
+            /* Je me souvient plus trop comment faire une relation N:M.
+            modelBuilder.Entity<Participant>()
+                .HasKey(c => new {c.Id});
+            modelBuilder.Entity<Case>()
+                .HasKey(p => new {p.Id});
+
+            modelBuilder.Entity<Case>()
+                .HasMany(p => p.Participants)
+                .WithOne(c => c.Participant)
+                .HasForeignKey(p => p.ParticipantId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Participant>()
+                .HasMany(c => c.Cases)
+                .WithOne(p => p.Jour)
+                .HasForeignKey(p => p.CaseId)
+                .OnDelete(DeleteBehavior.Cascade);  */
+
         }
     }
 }

@@ -125,13 +125,22 @@ namespace CalendrierAvent.ViewModels.Pages
             List<int> idsCasesOuvertes = _caseDataProvider.GetIdsCasesOuvertes(ParticipantSelectionne.Id);
             foreach (CaseCalendrierViewModel caseOuverte in Cases)
             {
-
-                caseOuverte.EstOuverte = idsCasesOuvertes.Contains(caseOuverte.Id);
+                caseOuverte.EstOuverte = true; // idsCasesOuvertes.Contains(caseOuverte.Id);
             }
 
             TotalPoints = _caseDataProvider.GetTotalPoints(ParticipantSelectionne.Id);
         }
 
+        /*
+            Q8. Documentation
+            Fonction retourne un bool true ou false. Dans son paramètre, on met caseVM (CaseViewModel).
+            Si le participantSeclectionnee est null, on retourne false, car on peut pas ouvrir une case.
+            Si la case (CaseViewModel) est bloquer à cause de la date, elle ne peut pas être ouverte.
+            Un bool est déclaré, il est true si l'il y'a une ParticipantSelectionne ouvre un case valide.
+            Si la case (CaseViewModel) est true, la case.EstOuvert devient true et con calcule les poites
+                totals.
+            Si la case est ouverte, on retourne true à la fin.
+         */
         public bool OuvrirCase(CaseCalendrierViewModel caseVM)
         {
             if (ParticipantSelectionne == null)

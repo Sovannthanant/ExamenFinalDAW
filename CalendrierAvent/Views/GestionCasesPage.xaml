@@ -131,7 +131,7 @@
                     TODO: Compléter le ListView pour afficher le contenu du tableau de cases
                     Ça ne s'affiche pas encore pour le moment. J n'arrive pas à implémenter
                     le ItemSource: ViewModel.Cases me donne un erreur.
-                -->
+
                 <ListView
                     Grid.Row="2"
                     ItemsSource="{x:Bind Mode=OneWay}"
@@ -154,6 +154,7 @@
                         </DataTemplate>
                     </ListView.ItemTemplate>
                 </ListView>
+                -->
 
             </Grid>
         </Border>

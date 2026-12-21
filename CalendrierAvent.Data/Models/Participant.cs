@@ -15,5 +15,6 @@
         public Equipe? Equipe { get; set; }
 
         // TODO: Question 7 : relation N:M avec Case
+        public List<Case> Cases { get; set; } = new List<Case>();
     }
 }

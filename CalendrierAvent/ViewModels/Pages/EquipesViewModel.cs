@@ -158,7 +158,8 @@ namespace CalendrierAvent.ViewModels.Pages
         /// </summary>
         public void AssignerParticipant()
         {
-            throw new NotImplementedException();
+            // J'ajoute le membre sélectionnee est ajouté à l'équipe.
+            EquipeSelectionnee.Membres.Add(MembreSelectionne);
         }
 
         /// <summary>

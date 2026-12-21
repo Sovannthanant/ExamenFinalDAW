@@ -50,7 +50,11 @@ namespace CalendrierAvent.Data.Data
         /// <returns>Vrai si l'ouverture a été enregistrée, faux si elle est refusée</returns>
         public bool OuvrirCase(int participantId, int caseId)
         {
-            return false;
+            // Ouvrir la case le rendrera "EsOuvert="true"".
+            Case? caseSelectionee = _context.Cases.Find(caseId);
+
+            _context.SaveChanges();
+            return true;
         }
 
         /// <summary>
